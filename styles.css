@@ -17,7 +17,7 @@ body {
     font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     line-height: 1.65;
     background:
-        radial-gradient(circle at 92% 8%, rgba(157, 191, 238, 0.24), transparent 20rem),
+        radial-gradient(circle at 94% 8%, rgba(157, 130, 197, 0.16), transparent 20rem),
         var(--background-color);
 }
 
@@ -206,25 +206,45 @@ main > .container {
 }
 
 .quick-link {
-    min-height: 52px;
-    height: 52px;
+    min-height: 54px;
+    height: 54px;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 9px;
-    padding: 8px 10px;
+    justify-content: center;
+    gap: 0;
+    padding: 8px 12px;
     border: 1px solid var(--card-border);
-    border-radius: 12px;
-    background: var(--card-background);
-    box-shadow: 0 5px 14px rgba(35, 48, 74, 0.05);
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--card-background) 75%, var(--soft-pink));
+    color: var(--text-color);
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(90, 63, 53, 0.06);
 }
 
 .quick-link span {
-    flex: 0 0 24px;
+    display: none;
 }
 
 .quick-link strong {
-    font-size: 0.78rem;
+    color: var(--text-color);
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.quick-link:hover,
+.quick-link:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--primary-color);
+    background: var(--soft-pink);
+    color: var(--primary-color);
+    outline: none;
+}
+
+.quick-link:hover strong,
+.quick-link:focus-visible strong {
+    color: var(--primary-color);
 }
 
 @media (max-width: 900px) {
@@ -501,29 +521,29 @@ main h2::after {
 }
 
 :root {
-    --primary-color: #3976d5;
-    --secondary-color: #f2c94c;
-    --accent-color: #6ea0e6;
-    --background-color: #fbfcff;
-    --text-color: #23304a;
-    --muted-text: #66758f;
-    --card-background: #ffffff;
-    --card-border: rgba(57, 118, 213, 0.14);
-    --soft-pink: #edf4ff;
-    --soft-lilac: #edf4ff;
+    --primary-color: #7059a6;
+    --secondary-color: #e8c96a;
+    --accent-color: #9a82c5;
+    --background-color: #faf8ff;
+    --text-color: #332d43;
+    --muted-text: #716a82;
+    --card-background: #fffefe;
+    --card-border: rgba(112, 89, 166, 0.14);
+    --soft-pink: #eee8f7;
+    --soft-lilac: #f1ecf8;
 }
 
 [data-theme="dark"] {
-    --primary-color: #82adee;
-    --secondary-color: #f4d76a;
-    --accent-color: #9bbcf1;
-    --background-color: #111827;
-    --text-color: #f7f9fd;
-    --muted-text: #c1cbe0;
-    --card-background: #1b2433;
-    --card-border: rgba(191, 211, 242, 0.16);
-    --soft-pink: #202d43;
-    --soft-lilac: #202d43;
+    --primary-color: #b69bdc;
+    --secondary-color: #edcf78;
+    --accent-color: #c3ace4;
+    --background-color: #211a2b;
+    --text-color: #fbf8ff;
+    --muted-text: #c9bfd9;
+    --card-background: #2d2438;
+    --card-border: rgba(219, 201, 242, 0.16);
+    --soft-pink: #3a2f49;
+    --soft-lilac: #362d43;
 }
 
 body,
@@ -731,7 +751,7 @@ nav:not(.page-pagination) .theme-switch-wrapper {
 }
 
 .slider {
-    background: #edf4ff;
+    background: #eee8f7;
 }
 
 .slider::before {
@@ -741,8 +761,8 @@ nav:not(.page-pagination) .theme-switch-wrapper {
 }
 
 input:checked + .slider {
-    background: #3976d5;
-    border-color: #82adee;
+    background: #7059a6;
+    border-color: #b69bdc;
 }
 
 input:checked + .slider::before {
@@ -1199,6 +1219,12 @@ input:checked + .slider::before {
 }
 
 @media (min-width: 681px) {
+    .quick-links {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 681px) {
     #about {
         max-height: none;
         overflow: visible;
@@ -1219,4 +1245,400 @@ input:checked + .slider::before {
 [data-theme="dark"] .isro-logo {
     border-color: rgba(57, 118, 213, 0.24);
     background: #fff;
+}
+
+.journey-intro {
+    max-width: 620px;
+    margin: -12px 0 24px;
+    color: var(--muted-text);
+}
+
+.journey-timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.journey-timeline::before {
+    content: "";
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 48px;
+    height: 2px;
+    background: var(--card-border);
+}
+
+.journey-stop {
+    position: relative;
+    display: grid;
+    grid-template-rows: 36px 48px auto;
+    justify-items: center;
+    text-align: center;
+}
+
+.journey-year {
+    align-self: start;
+    color: var(--primary-color);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.journey-marker {
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 6px solid var(--background-color);
+    border-radius: 50%;
+    background: var(--soft-lilac);
+    color: var(--primary-color);
+    box-shadow: 0 5px 14px rgba(90, 63, 53, 0.10);
+}
+
+.journey-stop.current .journey-marker {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.journey-card {
+    width: 100%;
+    min-height: 190px;
+    margin-top: 12px;
+    padding: 16px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: var(--card-background);
+    box-shadow: 0 8px 22px rgba(90, 63, 53, 0.06);
+}
+
+.journey-location {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--primary-color);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.journey-card h3 {
+    margin: 0 0 8px;
+    color: var(--text-color);
+    font-size: 1.05rem;
+}
+
+.journey-card p {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+/* Combined education and work trail */
+.trail-intro,
+.journey-intro {
+    max-width: 620px;
+    margin: -10px 0 24px;
+    color: var(--muted-text);
+}
+
+.combined-timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.combined-timeline::before {
+    content: "";
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 66px;
+    height: 2px;
+    background: var(--card-border);
+}
+
+.trail-stop {
+    position: relative;
+    display: grid;
+    grid-template-rows: 32px 52px auto;
+    justify-items: center;
+    text-align: center;
+}
+
+.trail-year {
+    color: var(--primary-color);
+    font-size: 0.74rem;
+    font-weight: 800;
+}
+
+.trail-marker {
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 7px solid var(--background-color);
+    border-radius: 50%;
+    background: var(--soft-lilac);
+    color: var(--primary-color);
+}
+
+.trail-stop.current .trail-marker {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.trail-stop.trail-education .trail-marker {
+    background: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.trail-card {
+    width: 100%;
+    min-height: 175px;
+    margin-top: 10px;
+    padding: 14px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    background: var(--card-background);
+    box-shadow: 0 8px 20px rgba(90, 63, 53, 0.06);
+}
+
+.trail-type {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--primary-color);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.trail-card h3 {
+    margin: 0 0 7px;
+    font-size: 0.95rem;
+}
+
+.trail-card p {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+/* Short-page visual fills */
+.blog-folio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 18px;
+}
+
+.blog-folio .blog-card {
+    display: none;
+}
+
+.writing-note {
+    min-height: 230px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 28px;
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    background:
+        linear-gradient(135deg, var(--card-background) 60%, var(--soft-lilac));
+    text-align: center;
+}
+
+.writing-label,
+.hobby-label {
+    color: var(--primary-color);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.writing-lines {
+    width: 180px;
+    display: grid;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.writing-lines i {
+    height: 3px;
+    border-radius: 999px;
+    background: var(--card-border);
+    transform-origin: left;
+    animation: writingPulse 2.4s ease-in-out infinite;
+}
+
+.writing-lines i:nth-child(2) { width: 78%; animation-delay: 0.2s; }
+.writing-lines i:nth-child(3) { width: 55%; animation-delay: 0.4s; }
+
+@keyframes writingPulse {
+    0%, 100% { transform: scaleX(0.35); opacity: 0.45; }
+    50% { transform: scaleX(1); opacity: 1; }
+}
+
+.hobby-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(300px, 1.25fr);
+    align-items: center;
+    gap: 20px;
+    min-height: 310px;
+}
+
+.hobby-copy h3 {
+    max-width: 360px;
+    margin: 8px 0;
+    font-size: 1.8rem;
+}
+
+.photo-strip {
+    height: 280px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: center;
+}
+
+.photo-frame {
+    height: 210px;
+    display: grid;
+    place-items: center;
+    border: 8px solid var(--card-background);
+    border-radius: 18px;
+    background: var(--soft-lilac);
+    color: var(--primary-color);
+    box-shadow: 0 12px 28px rgba(90, 63, 53, 0.10);
+    font-size: 2.1rem;
+    animation: photoFloat 4s ease-in-out infinite;
+}
+
+.frame-two { height: 250px; animation-delay: 0.3s; }
+.frame-three { height: 190px; animation-delay: 0.6s; }
+
+@keyframes photoFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.contact-card {
+    min-height: 310px;
+    grid-template-columns: 260px 1fr auto;
+}
+
+.contact-orbit {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    animation: orbitSpin 14s linear infinite;
+}
+
+.orbit-core {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 1.35rem;
+}
+
+.orbit-dot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--secondary-color);
+}
+
+.dot-one { top: 12px; left: 50%; }
+.dot-two { right: 18px; bottom: 42px; }
+.dot-three { left: 12px; bottom: 38px; }
+
+@keyframes orbitSpin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+    .combined-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .combined-timeline::before {
+        display: none;
+    }
+
+    .hobby-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        grid-template-columns: 220px 1fr;
+    }
+
+    .contact-card .social-links {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 680px) {
+    .combined-timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .trail-stop {
+        grid-template-columns: 64px 48px 1fr;
+        grid-template-rows: auto;
+        align-items: center;
+        text-align: left;
+    }
+
+    .trail-year {
+        grid-column: 1;
+    }
+
+    .trail-marker {
+        grid-column: 2;
+    }
+
+    .trail-card {
+        grid-column: 3;
+        min-height: 0;
+        margin: 0;
+    }
+
+    .photo-strip {
+        height: 220px;
+    }
+
+    .photo-frame,
+    .frame-two,
+    .frame-three {
+        height: 170px;
+    }
+
+    .contact-card {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-orbit {
+        width: 180px;
+        height: 180px;
+    }
 }
