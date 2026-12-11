@@ -1,90 +1,102 @@
-document.addEventListener('DOMContentLoaded', function() {
-    
-
-    
+document.addEventListener('DOMContentLoaded', function () {
     const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
-    const currentTheme = localStorage.getItem('theme');
+    const currentTheme = localStorage.getItem('theme') || 'light';
 
-    // Function to set the theme
     function setTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        toggleSwitch.checked = (theme === 'dark');
+        toggleSwitch.checked = theme === 'dark';
+        toggleSwitch.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        const label = toggleSwitch.closest('label');
+        if (label) label.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
     }
 
-    // Check for saved theme preference or default to 'light'
-    if (currentTheme) {
-        setTheme(currentTheme);
-    } else {
-        setTheme('light');
-    }
+    setTheme(currentTheme);
 
-    // Function to switch theme
-    function switchTheme(e) {
-        if (e.target.checked) {
-            setTheme('dark');
-        } else {
-            setTheme('light');
-        }    
-    }
-
-    // Event listener for toggle switch
-    toggleSwitch.addEventListener('change', switchTheme, false);
-
-    
-    
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('nav a').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
+    toggleSwitch.addEventListener('change', function (event) {
+        setTheme(event.target.checked ? 'dark' : 'light');
     });
 
-
-    // Hide/show navigation based on scroll direction
-    let prevScrollPos = window.pageYOffset;
-    window.onscroll = function() {
-        let currentScrollPos = window.pageYOffset;
-        if (prevScrollPos > currentScrollPos) {
-            document.querySelector("nav").style.top = "0";
-        } else {
-            document.querySelector("nav").style.top = "-50px"; // Adjust based on your nav height
-        }
-        prevScrollPos = currentScrollPos;
-
-        // Update the progress bar
-        var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-        var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        var scrollPercentage = (scrollTop / docHeight) * 100;
-        document.getElementById("myBar").style.width = scrollPercentage + "%";
-    }
-
-    // Add active class to navigation items on scroll
-    window.addEventListener('scroll', function() {
-        let scrollPosition = window.scrollY;
-
-        document.querySelectorAll('section').forEach(section => {
-            if (scrollPosition >= section.offsetTop - 100 && 
-                scrollPosition < (section.offsetTop + section.offsetHeight - 100)) {
-                let currentId = section.attributes.id.value;
-                removeAllActiveClasses();
-                addActiveClass(currentId);
-            }
-        });
-    });
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
 
     function removeAllActiveClasses() {
-        document.querySelectorAll('nav a').forEach(el => {
-            el.classList.remove('active');
+        navLinks.forEach(link => link.classList.remove('active'));
+    }
+
+    function showPage(id, updateHash = true) {
+        const targetId = sections.some(section => section.id === id) ? id : 'about';
+        const target = document.getElementById(targetId);
+
+        sections.forEach(section => {
+            section.classList.toggle('portfolio-page-active', section === target);
+            section.hidden = section !== target;
+        });
+
+        removeAllActiveClasses();
+        const activeLink = document.querySelector(`nav a[href="#${targetId}"]`);
+        if (activeLink) activeLink.classList.add('active');
+
+        if (updateHash && window.location.hash !== `#${targetId}`) {
+            history.pushState(null, '', `#${targetId}`);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        document.body.dataset.currentPage = targetId;
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+            showPage(this.getAttribute('href').slice(1));
+        });
+    });
+
+    window.addEventListener('hashchange', function () {
+        showPage(window.location.hash.slice(1), false);
+    });
+
+    document.querySelectorAll('.quick-link').forEach(link => {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+            showPage(this.getAttribute('href').slice(1));
+        });
+    });
+
+    const main = document.querySelector('main');
+    const pageNav = document.createElement('nav');
+    pageNav.className = 'page-pagination';
+    pageNav.setAttribute('aria-label', 'Page navigation');
+
+    function updatePagination(id) {
+        const currentIndex = sections.findIndex(section => section.id === id);
+        const previous = sections[(currentIndex - 1 + sections.length) % sections.length];
+        const next = sections[(currentIndex + 1) % sections.length];
+
+        pageNav.innerHTML = `
+            <button type="button" class="page-direction previous" data-page="${previous.id}" aria-label="Previous: ${previous.querySelector('h1, h2')?.textContent || previous.id}" title="Previous page">
+                <span aria-hidden="true">←</span>
+            </button>
+            <button type="button" class="page-direction next" data-page="${next.id}" aria-label="Next: ${next.querySelector('h1, h2')?.textContent || next.id}" title="Next page">
+                <span aria-hidden="true">→</span>
+            </button>
+        `;
+
+        pageNav.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', () => showPage(button.dataset.page));
         });
     }
 
-    function addActiveClass(id) {
-        let selector = `nav a[href="#${id}"]`;
-        document.querySelector(selector).classList.add('active');
-    }
+    main.appendChild(pageNav);
+
+    const initialId = window.location.hash.slice(1) || 'about';
+    showPage(initialId, false);
+
+    const observer = new MutationObserver(() => {
+        updatePagination(document.body.dataset.currentPage || 'about');
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ['data-current-page'] });
+    updatePagination(initialId);
+
+    window.onscroll = null;
 });

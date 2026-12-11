@@ -20,127 +20,94 @@
 </script>
 </head>
 <body>
-  <!-- Progress bar -->
-  <div class="progress-container">
-    <div class="progress-bar" id="myBar"></div>
-  </div>
   
   <!-- Navigation menu -->
-  <nav>
-      <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#blog">Blog</a></li>
-          <li><a href="#hobbies">Other</a></li>
-          
-      </ul>
- 
+  
   
     <div class="theme-switch-wrapper">
-        <label class="theme-switch" for="checkbox">
+        <label class="theme-switch" for="checkbox" title="Switch between light and dark mode" aria-label="Switch between light and dark mode">
             <input type="checkbox" id="checkbox" />
-            <div class="slider round"></div>
+            <span class="slider round"></span>
         </label>
-        <em> Dark/Light Mode</em>
     </div>
-    
-</nav>
   
   <div class="container">
       <main>
           <section id="about">
               <div class="profile-header">
                   <div class="profile-info">
+                      <p class="profile-eyebrow">Data Scientist · Machine Learning · AI</p>
                       <h1>Nidhi Chakravarthy</h1>
-                      <p>Data Engineer | Python Developer | ML and AI Enthusiast</p>
+                      <p class="profile-role">I turn complex data into clear insights and practical outcomes.</p>
                   </div>
                   <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHd2dTBwc2xvMWUyaXhiZnR3dTFxc2J3bDhlaHJlNjB1aTQ5dnNvNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/hpXdHPfFI5wTABdDx9/giphy.gif" alt="Nidhi" id="profile-picture">
               </div>
-              <ul>
-              <li>Hello! I am a passionate and results-driven <b>Data Enthusiast</b> based in <b>London</b>, with a strong foundation in <b>Data Science and Machine Learning</b>.</li>
-              <li>I hold a <b>Master’s degree in Advanced Computer Science</b>, where I specialized in Data Science, Machine Learning, and Artificial Intelligence.</li>
-              <li>My experience spans across data analysis, data visualization, predictive modeling, and solving real-world problems through data-driven insights.</li>
-            <li>With a keen interest in turning raw data into actionable insights, I continuously strive to improve my skills and stay updated with the latest trends in data science and ML.</li>
-            <li>My work is guided by a combination of technical expertise and a curiosity to explore new ways to drive value from data.</li>
-            <li> I am currently open to new opportunities where I can contribute my skills and grow as part of a dynamic team. Let's connect and explore how we can collaborate! </li>
-              </ul>
+              <div class="about-layout">
+              <div class="about-summary">
+                <p>Data Scientist at <strong>Euromonitor International</strong>, working across BigQuery, Python, data enrichment, and LLM-assisted analysis.</p>
+                <p>Experienced in turning complex datasets into reliable insights, validated workflows, and better decisions.</p>
+                <p>Based in Bengaluru, India, with an Advanced Computer Science master’s degree in Data Science and Machine Learning.</p>
+              </div>
+              <div class="quick-links" aria-label="Explore portfolio sections">
+                <a class="quick-link" href="#about"><span>01</span><strong>About</strong></a>
+                <a class="quick-link" href="#skills"><span>02</span><strong>Skills</strong></a>
+                <a class="quick-link" href="#experience"><span>03</span><strong>Experience</strong></a>
+                <a class="quick-link" href="#education"><span>04</span><strong>Education</strong></a>
+                <a class="quick-link" href="#projects"><span>05</span><strong>Projects</strong></a>
+                <a class="quick-link" href="#blog"><span>06</span><strong>Blog</strong></a>
+                <a class="quick-link" href="#hobbies"><span>07</span><strong>Other</strong></a>
+                <a class="quick-link" href="#contact"><span>08</span><strong>Contact</strong></a>
+              </div>
+              </div>
           </section>
           
           <section id="skills" class="py-5">
-            
-                <div class="container">
-                    <h2 class="section-title">Skills</h2>
-                    <div class="skills-icons">
-                    </div>
-                        
-                        <div class="skill-item">
-                            <i class="fab fa-python skill-icon"></i>
-                            <p>Python</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-java skill-icon"></i>
-                            <p>Java</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-database skill-icon"></i>
-                            <p>SQL</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-js-square skill-icon"></i>
-                            <p>JavaScript</p>
-                        </div>                        
-                        <div class="skill-item">
-                            <i class="fas fa-brain skill-icon"></i>
-                            <p>Machine Learning</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-project-diagram skill-icon"></i>
-                            <p>Pandas</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-npm skill-icon"></i>
-                            <p>NumPy</p>
-                        </div>
-                                            
-                        <div class="skill-item">
-                            <i class="fab fa-hadoop skill-icon"></i>
-                            <p>Hadoop</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-server skill-icon"></i>
-                            <p>Apache Spark</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-database skill-icon"></i>
-                            <p>MySQL</p>
-                        </div>
-                                            
-                        <div class="skill-item">
-                            <i class="fab fa-git-alt skill-icon"></i>
-                            <p>Git</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-terminal skill-icon"></i>
-                            <p>Linux/Unix</p>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-microchip skill-icon"></i>
-                            <p>MATLAB</p>
-                        </div>
-                    </div>
-                </div>
-                </div>
-            </section>
+              <div class="container">
+                  <h2 class="section-title">Skills</h2>
+                  <div class="skills-icons" aria-label="Technical skills">
+                      <div class="skill-item"><i class="fab fa-python skill-icon"></i><p>Python</p></div>
+                      <div class="skill-item"><i class="fas fa-database skill-icon"></i><p>BigQuery SQL</p></div>
+                      <div class="skill-item"><i class="fas fa-table-cells skill-icon"></i><p>Pandas</p></div>
+                      <div class="skill-item"><i class="fas fa-brain skill-icon"></i><p>Machine Learning</p></div>
+                      <div class="skill-item"><i class="fas fa-wand-magic-sparkles skill-icon"></i><p>LLM / RAG</p></div>
+                      <div class="skill-item"><i class="fas fa-code-compare skill-icon"></i><p>Regex / YAML</p></div>
+                      <div class="skill-item"><i class="fab fa-git-alt skill-icon"></i><p>Git / GitLab</p></div>
+                      <div class="skill-item"><i class="fas fa-server skill-icon"></i><p>Apache Spark</p></div>
+                      <div class="skill-item"><i class="fas fa-database skill-icon"></i><p>MySQL</p></div>
+                      <div class="skill-item"><i class="fab fa-js-square skill-icon"></i><p>JavaScript</p></div>
+                      <div class="skill-item"><i class="fab fa-java skill-icon"></i><p>Java</p></div>
+                      <div class="skill-item"><i class="fas fa-terminal skill-icon"></i><p>Linux / Unix</p></div>
+                  </div>
+              </div>
           </section>
           <div class="container">
           <section id="experience">
               <h2>Experience</h2>
+              
+              <div class="experience-item section-item experience-featured">
+                  <div class="experience-heading">
+                    <div class="experience-title-wrap">
+                      <div class="org-logo euromonitor-logo"><img src="assets/logos/euromonitor.png" alt="Euromonitor International logo"></div>
+                      <div>
+                        <h3>Data Scientist</h3>
+                        <p class="experience-company">Euromonitor International · Bengaluru, India</p>
+                      </div>
+                    </div>
+                    <span class="experience-date">July 2026 – Present</span>
+                  </div>
+                  <ul>
+                    <li>Delivered 4 data-enrichment outputs across 4 GS1 attributes—GTIN, serving size, nutrients, and ingredients—using BigQuery SQL, Python, LLM-assisted analysis, and data validation.</li>
+                    <li>Validated sales-data availability across 5/5 APAC markets and supported expansion into Germany by profiling 43M SKU listings and 238M sales records using BigQuery SQL.</li>
+                    <li>Expanded Python clickstream parsing to 8+ retailers by developing retailer-specific YAML and regex extraction rules, with SKU and event validation through sample testing and GitLab.</li>
+                    <li>Standardised 11 product-category mappings across Home Care and Consumer Health with zero downstream attribute impact, while contributing to an ML-based taxonomy approach for e-receipt sales estimation.</li>
+                  </ul>
+              </div>
+              
               <div class="experience-item section-item">
-                  <h3>Data Analyst, London </h3>
-                  <p> Holley Holland Group, UK | October 2022 - Present</p>
+                  <div class="experience-title-wrap">
+                    <div class="org-logo holley-logo fallback-logo"><span class="org-wordmark holley-wordmark">HOLLEY<br>HOLLAND</span></div>
+                    <div><h3>Data Analyst, London</h3><p>Holley Holland Group, UK | October 2022 - July 2026</p></div>
+                  </div>
                   <ul>
                     <li>Implemented data quality rules and automated data workflows using Python, 
                         reducing report generation time by 40% and improving overall data accuracy.</li>
@@ -150,7 +117,7 @@
                         speed and reporting reliability.</li>
                         <li>Obtained certification as a Solidatus model builder, developing 
                             foundational skills in data lineage and metadata management.</li>
-                    <h4>Bank of New York Mellon</h4>
+                    <h4 class="client-heading"><span class="org-logo small-org-logo bny-logo"><img src="assets/logos/bny.svg" alt="BNY Mellon logo"></span>Bank of New York Mellon</h4>
 
                     <li>Generated and Quality Assured data lineage solutions, improving transparency,
                          regulatory compliance, and operational efficiency in reporting guaranteeing 
@@ -166,7 +133,7 @@
                     <li>Collaborated with cross-functional teams to seamlessly integrate data lineage with 
                         existing processes, contributing to operational efficiency and risk mitigation by 15%.</li>
 
-                        <h4>NASDAQ</h4>
+                        <h4 class="client-heading"><span class="org-logo small-org-logo nasdaq-logo"><img src="assets/logos/nasdaq.svg" alt="Nasdaq logo"></span>NASDAQ</h4>
 
                     <li>Co-ordinated vendor data optimization for the stock exchange index business,
                          saving costs by 40% through Power Query and SQL-driven data integration, reducing redundant purchases.
@@ -185,8 +152,10 @@
               </div>
               
               <div class="experience-item section-item">
-                <h3>Researcher/Developer, Intership </h3>
-                <p> Indian Space Research Organisation (ISRO), RRSC Bengaluru | Jan 2018 - Feb 2019</p>
+                <div class="experience-title-wrap">
+                  <div class="org-logo isro-logo"><img src="assets/logos/isro-favicon.webp" alt="Indian Space Research Organisation logo"></div>
+                  <div><h3>Researcher / Developer, Internship</h3><p>Indian Space Research Organisation · Bengaluru | Jan 2018 - Feb 2019</p></div>
+                </div>
                 <ul>
                     <li>Conducted comprehensive research on big data technologies and machine learning 
                         frameworks, with a focus on Hadoop and Apache Spark, performing comparative analysis using test datasets to evaluate performance metrics.</li> 
@@ -213,8 +182,10 @@
             </div>
 
             <div class="experience-item section-item">
-                <h3>iOS App Developer, Intership </h3>
-                <p> Monkfox, Bengaluru | June 2017 - Feb 2018</p>
+                <div class="experience-title-wrap">
+                  <div class="org-logo monkfox-logo fallback-logo"><span class="org-wordmark monkfox-wordmark">Monkfox</span></div>
+                  <div><h3>iOS App Developer, Internship</h3><p>Monkfox · Bengaluru | June 2017 - Feb 2018</p></div>
+                </div>
                 <ul>
                     <li>Developed an iOS app using <strong>Swift</strong> and <strong>XCode</strong> with user authentication, order management, and checkout functionalities.</li>
                    
@@ -229,59 +200,60 @@
           <section id="education">
               <h2>Education</h2>
               <div class="education-item section-item">
-                <h3>University of Hertfordshire</h3>
+                <div class="education-title-wrap">
+                  <div class="org-logo education-logo herts-logo"><img src="assets/logos/herts.png" alt="University of Hertfordshire logo"></div>
+                  <h3>University of Hertfordshire</h3>
+                </div>
                 <p>Master's in Advanced Computer Science |<strong> Distinction </strong> </p>
                 <p>Relevant Courses: Foundations of Data Science, Neural Networks and Machine Learning, Computational Algorithms and Paradigms.</p>
               </div>
               <div class="education-item section-item">
-                <h3>Visveswaraya Technological University (VTU)</h3>
-                    <p>Bachelor's in Computer Science Engineering</p>
-                    <p>Relevant Courses: Data Structures, DBMS, Linear Algebra & Calculus, Computer Networks, Operating Systems, Software Engineering.</p>
+                <div class="education-title-wrap">
+                  <div class="org-logo education-logo vtu-logo"><img src="assets/logos/vtu.png" alt="Visvesvaraya Technological University logo"></div>
+                  <h3>Visveswaraya Technological University (VTU)</h3>
+                </div>
+                <p>Bachelor's in Computer Science Engineering</p>
+                <p>Relevant Courses: Data Structures, DBMS, Linear Algebra & Calculus, Computer Networks, Operating Systems, Software Engineering.</p>
             </div>
           </section>
           
           <section id="projects">
                 <h2>Projects</h2>
-                <div class="project-item section-item">
-                    <h3>RAG-LLM Based Financial Document Parser | ONGOING</h3>
-                    <p>Streamlined a local LLM with RAG-based scanning solution using Ollama,
-                         achieving 90%+ accuracy in identifying regulatory risks in financial documents.
-                        Automated document analysis and risk highlighting with local LLM and
-                         retrieval-augmented generation workflows, enhancing compliance review efficiency by 3x.
-                        </p>
-                    <p class="note">
-                      <a href="https://github.com/nidh-hub" class="project-btn" target="_blank" rel="noopener noreferrer">View Project</a>
-                    </p>
-                  </div>
-                <div class="project-item section-item">
+                <div class="project-grid">
+                <article class="project-item section-item project-featured">
+                    <span class="project-index">01 · Featured project</span>
+                    <h3>RAG-LLM Based Financial Document Parser</h3>
+                    <p>Built a local RAG workflow for financial-document review, reaching 90%+ risk-identification accuracy and reducing compliance review effort.</p>
+                    <div class="project-actions">
+                      <a href="https://github.com/nidh-hub" class="project-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View code</a>
+                      <span class="project-status">Ongoing</span>
+                    </div>
+                </article>
+                <article class="project-item section-item">
+                  <span class="project-index">02 · Web application</span>
                   <h3>Art Gallery Web Application</h3>
-                  <p>Built a database system to manage artwork and artist details using HTML, CSS, PHP, and Triggers for data manipulation.</p>
-                  <p class="note">
-                    <a href="https://github.com/nidh-hub" class="project-btn" target="_blank" rel="noopener noreferrer">View Project</a>
-                  </p>
-                </div>
-                <div class="project-item section-item">
-                  <h3>Mushroom Disease Detection Android App</h3>
-                  <p>Developed an Android app that uses Naive Bayes and OpenCV for mushroom disease detection based on images captured by cellular devices.</p>
-                  <p class="note">
-                    <a href="https://github.com/nidh-hub" class="project-btn" target="_blank" rel="noopener noreferrer">View Project</a>
-                  </p>
-                </div>
-                <div class="project-item section-item">
-                  <h3>Deep Feature Extraction with Autoencoders and Semi-Supervised Image Classification</h3>
-                  <p>Designed a semi-supervised image classification model leveraging autoencoders for feature extraction and support vector machines (SVM) for classification.</p>
-                  <p class="note">
-                    <a href="https://github.com/nidh-hub" class="project-btn" target="_blank" rel="noopener noreferrer">View Project</a>
-                  </p>
-                </div>
-                <div class="project-item section-item">
+                  <p>Database-driven artwork and artist management using HTML, CSS, PHP, and triggers.</p>
+                  <div class="project-actions"><a href="https://github.com/nidh-hub" class="project-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View code</a></div>
+                </article>
+                <article class="project-item section-item">
+                  <span class="project-index">03 · Mobile + AI</span>
+                  <h3>Mushroom Disease Detection</h3>
+                  <p>An Android app using Naive Bayes and OpenCV for image-based mushroom disease detection.</p>
+                  <div class="project-actions"><a href="https://github.com/nidh-hub" class="project-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View code</a></div>
+                </article>
+                <article class="project-item section-item">
+                  <span class="project-index">04 · Machine learning</span>
+                  <h3>Autoencoder Image Classification</h3>
+                  <p>Semi-supervised image classification combining autoencoders for feature extraction with SVM classification.</p>
+                  <div class="project-actions"><a href="https://github.com/nidh-hub" class="project-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View code</a></div>
+                </article>
+                <article class="project-item section-item">
+                  <span class="project-index">05 · Data science</span>
                   <h3>Credit Card Fraud Detection</h3>
-                  <p>Built 5 different ML models using Python and compared multiple algorithms (Linear Regression, Logistic Regression, XGBoost, Decision Tree, Random Forest, SVM) for performance against credit card transaction data.</p>
-                  <p class="note">
-                    <a href="https://github.com/nidh-hub/FraudDetection/tree/main" class="project-btn" target="_blank" rel="noopener noreferrer">View Project</a>
-                  </p>
+                  <p>Compared 5+ machine-learning models to identify fraudulent credit-card transactions.</p>
+                  <div class="project-actions"><a href="https://github.com/nidh-hub/FraudDetection/tree/main" class="project-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View code</a></div>
+                </article>
                 </div>
-              
           </section>
 </div>
 
@@ -289,26 +261,19 @@
 
           <section id="blog">
             <h2>Blog</h2>
-<div class="blog-container">
-  <div class="blog-card">
-    <a href="https://nidhich.medium.com/mastering-prompts-how-i-get-the-best-results-from-llms-7146a995de54" 
-       target="_blank" rel="noopener noreferrer" class="blog-link">
-      <div class="blog-card-content">
-        <div class="blog-card-header">
-          <span class="blog-tag">Prompt Engineering</span>
-          <span class="blog-date">May 2025</span>
-        </div>
-        <h3 class="blog-title">Mastering Prompts: How I Get the Best Results from LLMs</h3>
-        <p class="blog-excerpt">
-          Explore my techniques for crafting effective prompts for large language models. Learn how clarity, context, and constraints can help you get the best results from AI.
-        </p>
-        <span class="read-more">Read on Medium →</span>
-      </div>
-    </a>
-  </div>
-</div>
-
-
+            <div class="blog-container">
+              <article class="blog-card">
+                <div class="blog-card-content">
+                  <div class="blog-card-header">
+                    <span class="blog-tag">Prompt Engineering</span>
+                    <time class="blog-date" datetime="2025-05">May 2025</time>
+                  </div>
+                  <h3 class="blog-title">Mastering Prompts: How I Get the Best Results from LLMs</h3>
+                  <p class="blog-excerpt">Explore practical techniques for crafting effective prompts through clarity, context, and constraints.</p>
+                  <a href="https://nidhich.medium.com/mastering-prompts-how-i-get-the-best-results-from-llms-7146a995de54" class="blog-read-btn" target="_blank" rel="noopener noreferrer">Read article <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
           </section>
           </div>
           
@@ -327,12 +292,16 @@
 
           <section id="contact">
               <h2>Contact</h2>
-              <p>Email: chakravarthynidhi@gmail.com</p>
-    
-              <div class="social-links">
-                  <a href="https://www.linkedin.com/in/nidhi-chakravarthy/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                  <a href="https://github.com/nidh-hub" target="_blank"><i class="fab fa-github"></i></a>
-                  <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+              <div class="contact-card">
+                <div>
+                  <span class="contact-label">Email</span>
+                  <p>chakravarthynidhi@gmail.com</p>
+                </div>
+                <div class="social-links">
+                  <a href="mailto:chakravarthynidhi@gmail.com" class="contact-btn"><i class="fas fa-envelope"></i><span>Email me</span></a>
+                  <a href="https://www.linkedin.com/in/nidhi-chakravarthy/" class="contact-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
+                  <a href="https://github.com/nidh-hub" class="contact-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span>GitHub</span></a>
+                </div>
               </div>
           </section>
           </div>
